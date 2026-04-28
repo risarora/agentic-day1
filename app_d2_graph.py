@@ -1,8 +1,19 @@
 from langgraph.graph import StateGraph, END
 from typing import TypedDict, Annotated
 from langchain_core.messages import BaseMessage
+from langchain_openai import ChatOpenAI
+from dotenv import load_dotenv  
 import operator
 
+class llm:
+    def __init__(self, model="gpt-4-turbo"):  # Changed to a valid model name
+        load_dotenv()  # Load environment variables
+        self.model = ChatOpenAI(model=model)
+        
+    def invoke(self, message):
+        response = self.model.invoke(message)
+        return response
+	
 class SupportState(TypedDict):
 	messages: Annotated[list[BaseMessage], operator.add]
 	should_escalate: bool
